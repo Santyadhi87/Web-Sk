@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Golden Vista — Study in New Zealand</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js"></script>
+</head>
+
+<body>
+
+    <!-- ========== STICKY NAV ========== -->
+    <header class="nav" id="mainNav">
+        <div class="nav__inner container">
+            <a href="#" class="nav__logo">
+                <span class="logo-kiwi">✦</span> Golden Vista
+            </a>
+            <nav class="nav__links" id="navLinks">
+                <a href="#study">Study in NZ</a>
+                <a href="#institutions">Institutions</a>
+                <a href="#immigration">Immigration</a>
+                <a href="#services">Services</a>
+                <a href="#resources">Resources</a>
+                <a href="#about">About</a>
+                <a href="#contact" class="nav__cta">Talk to Advisor &rarr;</a>
+            </nav>
+            <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="hero">
+        <div class="hero__video-wrap">
+            <div class="hero__video-overlay"></div>
+            <!-- Replace src with real video -->
+            <div class="hero__video-placeholder">
+                <i class="fa-solid fa-play-circle"></i>
+                <span>NZ campus video loads here</span>
+            </div>
+        </div>
+        <div class="hero__content container">
+            <div class="hero__badge">🇳🇿 New Zealand's AI-powered education consultancy</div>
+            <h1 class="hero__title">Your Future in<br /><em>New Zealand</em> Starts Here</h1>
+            <p class="hero__sub">AI-matched courses · Licensed immigration advisers · 24/7 support · 100% transparent
+            </p>
+            <div class="hero__btns">
+                <a href="#ai-matcher" class="btn btn--gold">Find My Course</a>
+                <a href="#contact" class="btn btn--outline">Talk to Advisor</a>
+            </div>
+            <div class="hero__stats">
+                <div class="stat"><strong>500+</strong><span>Students placed</span></div>
+                <div class="stat"><strong>8</strong><span>Universities covered</span></div>
+                <div class="stat"><strong>24/7</strong><span>Support available</span></div>
+                <div class="stat"><strong>100%</strong><span>Licensed advisers</span></div>
+            </div>
+        </div>
+        <div class="hero__scroll-hint">
+            <span>Scroll to explore</span>
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- ========== AI CAREER MATCHER ========== -->
+    <section class="ai-matcher" id="ai-matcher">
+        <div class="container">
+            <div class="ai-matcher__grid">
+                <div class="ai-matcher__left">
+                    <div class="section-label">✦ Flagship Feature</div>
+                    <h2 class="section-title">AI Career &amp;<br />Course Matcher</h2>
+                    <p class="section-body">Tell us about yourself and our AI engine will recommend the perfect course,
+                        institution, and career roadmap — including your PR probability and ROI analysis.</p>
+                    <ul class="ai-matcher__features">
+                        <li><i class="fa-solid fa-check-circle"></i> Course + Institute recommendation</li>
+                        <li><i class="fa-solid fa-check-circle"></i> Career outcome mapping</li>
+                        <li><i class="fa-solid fa-check-circle"></i> PR probability score</li>
+                        <li><i class="fa-solid fa-check-circle"></i> Fees vs salary ROI</li>
+                        <li><i class="fa-solid fa-check-circle"></i> Downloadable PDF roadmap</li>
+                    </ul>
+                </div>
+                <div class="ai-matcher__card">
+                    <div class="ai-card__header">
+                        <i class="fa-solid fa-brain"></i>
+                        <span>AI Career Matcher</span>
+                        <div class="ai-card__badge">BETA</div>
+                    </div>
+                    <form class="ai-card__form" id="matcherForm">
+                        <div class="form-group">
+                            <label>Your interests</label>
+                            <select>
+                                <option value="">Select a field</option>
+                                <option>Information Technology</option>
+                                <option>Healthcare &amp; Nursing</option>
+                                <option>Business &amp; Management</option>
+                                <option>Engineering</option>
+                                <option>Hospitality &amp; Tourism</option>
+                                <option>Creative Arts &amp; Design</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Budget (NZD/yr)</label>
+                                <select>
+                                    <option>Under $15,000</option>
+                                    <option>$15,000 – $25,000</option>
+                                    <option>$25,000 – $35,000</option>
+                                    <option>$35,000+</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Academic level</label>
+                                <select>
+                                    <option>High School</option>
+                                    <option>Bachelor's degree</option>
+                                    <option>Postgraduate</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred location</label>
+                            <select>
+                                <option>Any city</option>
+                                <option>Auckland</option>
+                                <option>Wellington</option>
+                                <option>Christchurch</option>
+                                <option>Dunedin</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn btn--gold btn--full" onclick="generatePlan()">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Generate My Career Plan
+                        </button>
+                    </form>
+                    <div class="ai-card__output" id="matcherOutput">
+                        <div class="ai-output__loading" id="outputLoading" style="display:none">
+                            <div class="ai-dots"><span></span><span></span><span></span></div>
+                            <p>AI is generating your plan…</p>
+                        </div>
+                        <div class="ai-output__result" id="outputResult" style="display:none">
+                            <div class="output-row"><i class="fa-solid fa-graduation-cap"></i>
+                                <div><strong>Recommended Course</strong><span>Master of Information Technology</span>
+                                </div>
+                            </div>
+                            <div class="output-row"><i class="fa-solid fa-university"></i>
+                                <div><strong>Institution</strong><span>University of Auckland</span></div>
+                            </div>
+                            <div class="output-row"><i class="fa-solid fa-chart-line"></i>
+                                <div><strong>Career Outcome</strong><span>Software Engineer — $90k–$120k NZD/yr</span>
+                                </div>
+                            </div>
+                            <div class="output-row"><i class="fa-solid fa-passport"></i>
+                                <div><strong>PR Probability</strong><span class="pr-score">78% likely</span></div>
+                            </div>
+                            <div class="output-btns">
+                                <a href="#" class="btn btn--gold btn--sm"><i class="fa-solid fa-download"></i> Download
+                                    PDF Roadmap</a>
+                                <a href="#contact" class="btn btn--outline btn--sm">Talk to Counsellor</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== WHY GOLDEN VISTA ========== -->
+    <section class="why" id="why">
+        <div class="container">
+            <div class="section-label center">✦ Why Choose Us</div>
+            <h2 class="section-title center">Why Golden Vista</h2>
+            <div class="why__grid">
+                <div class="why-card">
+                    <div class="why-card__icon"><i class="fa-solid fa-clock"></i></div>
+                    <h3>24/7 Support</h3>
+                    <p>AI chatbot, WhatsApp, and human call-back available around the clock — across all time zones.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-card__icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Licensed Immigration Adviser</h3>
+                    <p>Our adviser holds an official NZ licence. Full credentials and licence number published — no
+                        hidden surprises.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-card__icon"><i class="fa-solid fa-eye"></i></div>
+                    <h3>100% Transparent Process</h3>
+                    <p>No hidden fees. Every step of your application is documented and shared with you in real time.
+                    </p>
+                </div>
+                <div class="why-card">
+                    <div class="why-card__icon"><i class="fa-solid fa-network-wired"></i></div>
+                    <h3>Strong NZ Network</h3>
+                    <p>Direct partnerships with NZ universities, polytechs, and PTEs — giving you access others don't
+                        have.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== STUDY IN NZ SNAPSHOT ========== -->
+    <section class="snapshot" id="study">
+        <div class="container">
+            <div class="section-label center">✦ Study in NZ</div>
+            <h2 class="section-title center">Everything You Need to Know</h2>
+            <div class="snapshot__tabs">
+                <button class="snap-tab active" data-tab="work">Work Rights</button>
+                <button class="snap-tab" data-tab="pr">PR Pathways</button>
+                <button class="snap-tab" data-tab="safety">Safety &amp; Lifestyle</button>
+                <button class="snap-tab" data-tab="costs">Costs &amp; Funding</button>
+            </div>
+            <div class="snapshot__panels">
+                <div class="snap-panel active" id="tab-work">
+                    <div class="snap-panel__content">
+                        <div class="snap-panel__text">
+                            <h3>Work Rights as a Student</h3>
+                            <p>International students in NZ can work up to <strong>20 hours per week</strong> during
+                                study and full-time during scheduled breaks. This helps offset living costs and builds
+                                your local work experience — a key factor for PR.</p>
+                            <ul>
+                                <li>Part-time work allowed during semester</li>
+                                <li>Full-time during holidays</li>
+                                <li>Post-study work visa available after graduation</li>
+                                <li>Spouses may also be eligible for open work visas</li>
+                            </ul>
+                        </div>
+                        <div class="snap-panel__visual">
+                            <div class="snap-visual-card">
+                                <div class="snap-visual-num">20hrs</div>
+                                <div class="snap-visual-label">Per week during study</div>
+                            </div>
+                            <div class="snap-visual-card">
+                                <div class="snap-visual-num">Full-time</div>
+                                <div class="snap-visual-label">During scheduled breaks</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="snap-panel" id="tab-pr">
+                    <div class="snap-panel__content">
+                        <div class="snap-panel__text">
+                            <h3>Permanent Residency Pathways</h3>
+                            <p>New Zealand offers clear pathways to permanent residency after studying and working. Our
+                                AI matcher calculates your PR probability based on your chosen course, career, and
+                                location.</p>
+                            <ul>
+                                <li>Skilled Migrant Category (SMC)</li>
+                                <li>Accredited Employer Work Visa (AEWV)</li>
+                                <li>Green List occupations (fast-track PR)</li>
+                                <li>Residence from Work pathway</li>
+                            </ul>
+                        </div>
+                        <div class="snap-panel__visual">
+                            <div class="snap-visual-card">
+                                <div class="snap-visual-num">2–5yrs</div>
+                                <div class="snap-visual-label">Typical study-to-PR timeline</div>
+                            </div>
+                            <div class="snap-visual-card">
+                                <div class="snap-visual-num">Green List</div>
+                                <div class="snap-visual-label">Fast-track PR occupations</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="snap-panel" id="tab-safety">
+                    <div class="snap-panel__content">
+                        <div class="snap-panel__text">
+                            <h3>Safety &amp; Lifestyle</h3>
+                            <p>New Zealand consistently ranks among the world's safest and most liveable countries. With
+                                stunning landscapes, a multicultural society, and world-class healthcare, it's an
+                                exceptional place to study and live.</p>
+                            <ul>
+                                <li>Top 5 safest countries globally (GPI)</li>
+                                <li>Multicultural, welcoming communities</li>
+                                <li>World-class public healthcare access</li>
+                                <li>Outdoor lifestyle — mountains, beaches, forests</li>
+                            </ul>
+                        </div>
+                        <div class="snap-panel__visual">
+                            <div class="snap-visual-card">
+                                <div class="snap-visual-num">#4</div>
+                                <div class="snap-visual-label">Global Peace Index</div>
+                            </div>
+                            <div class="snap-visual-card">
+                                <div class="snap-visual-num">160+</div>
+                                <div class="snap-visual-label">Nationalities in NZ</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="snap-panel" id="tab-costs">
+                    <div class="snap-panel__content">
+                        <div class="snap-panel__text">
+                            <h3>Costs &amp; Financial Guidance</h3>
+                            <p>We provide full financial guidance — from tuition fee estimates to living cost breakdowns
+                                and scholarship options. Our AI roadmap includes a personalised cost-benefit analysis.
+                            </p>
+                            <ul>
+                                <li>Tuition: $15k–$45k NZD per year (varies by course)</li>
+                                <li>Living costs: ~$15k–$20k NZD per year</li>
+                                <li>Scholarships and grants available</li>
+                                <li>Part-time work income can offset costs</li>
+                            </ul>
+                        </div>
+                        <div class="snap-panel__visual">
+                            <div class="snap-visual-card">
+                                <div class="snap-visual-num">$15k+</div>
+                                <div class="snap-visual-label">Entry tuition per year (NZD)</div>
+                            </div>
+                            <div class="snap-visual-card">
+                                <div class="snap-visual-num">ROI</div>
+                                <div class="snap-visual-label">AI-calculated in your plan</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FEATURED INSTITUTIONS ========== -->
+    <section class="institutions" id="institutions">
+        <div class="container">
+            <div class="section-label center">✦ Our Partners</div>
+            <h2 class="section-title center">Featured Institutions</h2>
+            <div class="inst__tabs">
+                <button class="inst-tab active" data-inst="uni">Universities</button>
+                <button class="inst-tab" data-inst="poly">Te Pūkenga</button>
+                <button class="inst-tab" data-inst="pte">Top PTEs</button>
+            </div>
+            <div class="inst__grid" id="instGrid">
+                <!-- Populated by JS -->
+            </div>
+            <div class="inst__cta">
+                <a href="#ai-matcher" class="btn btn--gold">Match Me to an Institution &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== IMMIGRATION ========== -->
+    <section class="immigration" id="immigration">
+        <div class="container">
+            <div class="immig__grid">
+                <div class="immig__left">
+                    <div class="section-label">✦ Visa &amp; Residency</div>
+                    <h2 class="section-title">Immigration Services</h2>
+                    <p class="section-body">From student visas to permanent residency — we handle every step. Our
+                        licensed adviser brings over a decade of experience and ensures full compliance with Immigration
+                        New Zealand requirements.</p>
+                    <div class="adviser-card">
+                        <div class="adviser-avatar">XY</div>
+                        <div class="adviser-info">
+                            <strong>Mr. X Y</strong>
+                            <span>Licensed Immigration Adviser</span>
+                            <span class="adviser-licence">Licence No: XXXXXXX</span>
+                        </div>
+                    </div>
+                    <a href="https://www.immigration.govt.nz" target="_blank" class="btn btn--outline immig__link">
+                        <i class="fa-solid fa-external-link"></i> Immigration New Zealand &rarr;
+                    </a>
+                </div>
+                <div class="immig__visas">
+                    <div class="visa-card">
+                        <div class="visa-card__icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div class="visa-card__body">
+                            <h4>Student Visa</h4>
+                            <p>Entry approval to study at a NZQA-accredited institution. Includes work rights.</p>
+                        </div>
+                        <a href="#contact" class="visa-card__link">Apply &rarr;</a>
+                    </div>
+                    <div class="visa-card">
+                        <div class="visa-card__icon"><i class="fa-solid fa-briefcase"></i></div>
+                        <div class="visa-card__body">
+                            <h4>Post-Study Work Visa</h4>
+                            <p>Work in NZ after graduation. Duration depends on study level and location.</p>
+                        </div>
+                        <a href="#contact" class="visa-card__link">Apply &rarr;</a>
+                    </div>
+                    <div class="visa-card">
+                        <div class="visa-card__icon"><i class="fa-solid fa-house"></i></div>
+                        <div class="visa-card__body">
+                            <h4>Residency Pathways</h4>
+                            <p>Skilled Migrant, Green List, and Accredited Employer routes to permanent residency.</p>
+                        </div>
+                        <a href="#contact" class="visa-card__link">Explore &rarr;</a>
+                    </div>
+                    <div class="visa-card">
+                        <div class="visa-card__icon"><i class="fa-solid fa-users"></i></div>
+                        <div class="visa-card__body">
+                            <h4>Family &amp; Partner Visa</h4>
+                            <p>Bring your family or partner while you study or work in New Zealand.</p>
+                        </div>
+                        <a href="#contact" class="visa-card__link">Enquire &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SERVICES ========== -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-label center">✦ What We Offer</div>
+            <h2 class="section-title center">Our Services</h2>
+            <div class="services__grid">
+                <div class="service-card">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <h4>Course Selection</h4>
+                    <p>AI-powered matching to find the right course for your goals, budget, and background.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fa-solid fa-file-signature"></i>
+                    <h4>Admission Processing</h4>
+                    <p>End-to-end application management — from documents to offer letter.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fa-solid fa-passport"></i>
+                    <h4>Visa Filing</h4>
+                    <p>Accurate, compliant visa applications prepared by our licensed adviser.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fa-solid fa-coins"></i>
+                    <h4>Financial Guidance</h4>
+                    <p>Scholarships, cost breakdown, and ROI analysis tailored to your situation.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fa-solid fa-plane-departure"></i>
+                    <h4>Pre-Departure Briefing</h4>
+                    <p>Everything you need to know before you land — accommodation, banking, transport.</p>
+                </div>
+                <div class="service-card service-card--premium">
+                    <div class="premium-badge">Premium</div>
+                    <i class="fa-solid fa-bolt"></i>
+                    <h4>Fast-Track Application</h4>
+                    <p>Priority processing, express document review, and dedicated support line.</p>
+                </div>
+                <div class="service-card service-card--premium">
+                    <div class="premium-badge">Premium</div>
+                    <i class="fa-solid fa-headset"></i>
+                    <h4>Priority Visa Support</h4>
+                    <p>Dedicated adviser contact, expedited processing, and real-time status updates.</p>
+                </div>
+                <div class="service-card service-card--premium">
+                    <div class="premium-badge">Premium</div>
+                    <i class="fa-solid fa-user-tie"></i>
+                    <h4>1:1 Expert Consultation</h4>
+                    <p>Private session with our licensed immigration adviser for complex cases.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS ========== -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-label center">✦ Student Stories</div>
+            <h2 class="section-title center">Real Journeys, Real Outcomes</h2>
+            <div class="testi__grid">
+                <div class="testi-card">
+                    <div class="testi-card__video">
+                        <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                        <div class="testi-card__video-label">Watch Priya's story</div>
+                    </div>
+                    <div class="testi-card__body">
+                        <p>"Golden Vista's AI matched me to exactly the right nursing programme. I'm now working in
+                            Auckland and on track for PR!"</p>
+                        <div class="testi-card__author">
+                            <div class="testi-avatar">PS</div>
+                            <div><strong>Priya S.</strong><span>Master of Nursing, University of Auckland</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="testi-card__video">
+                        <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                        <div class="testi-card__video-label">Watch Rahul's story</div>
+                    </div>
+                    <div class="testi-card__body">
+                        <p>"The visa process felt impossible until Golden Vista stepped in. Mr. X Y handled everything —
+                            my visa was approved in 3 weeks."</p>
+                        <div class="testi-card__author">
+                            <div class="testi-avatar">RK</div>
+                            <div><strong>Rahul K.</strong><span>Bachelor of IT, Wellington Institute of
+                                    Technology</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="testi-card__video">
+                        <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                        <div class="testi-card__video-label">Watch Maria's story</div>
+                    </div>
+                    <div class="testi-card__body">
+                        <p>"From zero to a study visa in NZ in 8 weeks. The career roadmap PDF showed me exactly what I
+                            needed to do."</p>
+                        <div class="testi-card__author">
+                            <div class="testi-avatar">ML</div>
+                            <div><strong>Maria L.</strong><span>Diploma in Hospitality, Otago Polytechnic</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== RESOURCES ========== -->
+    <section class="resources" id="resources">
+        <div class="container">
+            <div class="section-label center">✦ Resources Hub</div>
+            <h2 class="section-title center">Guides, News &amp; Insights</h2>
+            <div class="resources__grid">
+                <article class="resource-card">
+                    <div class="resource-card__tag">Visa Update</div>
+                    <h4>2025 Student Visa Changes: What You Need to Know</h4>
+                    <p>Immigration NZ has updated its student visa conditions. Here's how it affects your application.
+                    </p>
+                    <a href="#" class="resource-card__link">Read more &rarr;</a>
+                </article>
+                <article class="resource-card">
+                    <div class="resource-card__tag">Career Guide</div>
+                    <h4>Top 10 In-Demand Careers in New Zealand for 2025</h4>
+                    <p>From tech to healthcare — the roles with the best salaries and clearest PR pathways.</p>
+                    <a href="#" class="resource-card__link">Read more &rarr;</a>
+                </article>
+                <article class="resource-card">
+                    <div class="resource-card__tag">Salary Insight</div>
+                    <h4>NZ Salary Benchmarks for International Graduates</h4>
+                    <p>Data-driven salary expectations across engineering, nursing, IT and business roles.</p>
+                    <a href="#" class="resource-card__link">Read more &rarr;</a>
+                </article>
+            </div>
+            <div class="resources__links">
+                <a href="https://www.educationnz.govt.nz" target="_blank" class="ext-link"><i
+                        class="fa-solid fa-external-link-alt"></i> Education New Zealand</a>
+                <a href="https://www.nzqa.govt.nz" target="_blank" class="ext-link"><i
+                        class="fa-solid fa-external-link-alt"></i> NZ Qualifications Authority</a>
+                <a href="https://www.immigration.govt.nz" target="_blank" class="ext-link"><i
+                        class="fa-solid fa-external-link-alt"></i> Immigration New Zealand</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about__grid">
+                <div class="about__left">
+                    <div class="section-label">✦ Our Story</div>
+                    <h2 class="section-title">About Golden Vista</h2>
+                    <p class="section-body">Golden Vista was founded with a single mission: to make studying in New
+                        Zealand accessible, transparent, and life-changing for students worldwide. We combine
+                        cutting-edge AI with genuine human expertise to guide every student from curiosity to confirmed
+                        enrolment.</p>
+                    <div class="about__pillars">
+                        <div class="pillar"><strong>Vision</strong><span>Every student finds their perfect path in
+                                NZ</span></div>
+                        <div class="pillar"><strong>Mission</strong><span>AI-powered guidance + licensed human
+                                expertise</span></div>
+                        <div class="pillar"><strong>Values</strong><span>Transparency · Accuracy · Outcomes focus</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about__right">
+                    <div class="founder-card">
+                        <div class="founder-avatar-wrap">
+                            <div class="founder-avatar">Director</div>
+                        </div>
+                        <div class="founder-body">
+                            <h3>Message from the Director</h3>
+                            <p>"We built Golden Vista because we saw too many students misguided by generic
+                                consultancies. Our AI doesn't just recommend courses — it maps your entire future. We
+                                stake our licence on every application."</p>
+                            <div class="founder-sig">— Director &amp; Founder, Golden Vista</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== APPLY / PAY ========== -->
+    <section class="apply" id="apply">
+        <div class="container">
+            <div class="apply__card">
+                <div class="section-label center">✦ Get Started</div>
+                <h2 class="section-title center">Apply Online</h2>
+                <p class="section-body center">Submit your application, upload documents, and pay securely — all in one
+                    place.</p>
+                <div class="apply__steps">
+                    <div class="apply-step">
+                        <div class="step-num">1</div><span>Fill application form</span>
+                    </div>
+                    <div class="apply-step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="apply-step">
+                        <div class="step-num">2</div><span>Upload documents</span>
+                    </div>
+                    <div class="apply-step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="apply-step">
+                        <div class="step-num">3</div><span>Pay securely</span>
+                    </div>
+                    <div class="apply-step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="apply-step">
+                        <div class="step-num">4</div><span>Track your application</span>
+                    </div>
+                </div>
+                <div class="apply__pay-methods">
+                    <div class="pay-method"><i class="fa-brands fa-stripe"></i> Stripe</div>
+                    <div class="pay-method"><i class="fa-solid fa-building-columns"></i> POLi</div>
+                    <div class="pay-method"><i class="fa-brands fa-paypal"></i> PayPal</div>
+                </div>
+                <div class="apply__security">
+                    <span><i class="fa-solid fa-lock"></i> SSL Encrypted</span>
+                    <span><i class="fa-solid fa-shield-check"></i> Tokenised Payments</span>
+                    <span><i class="fa-solid fa-bug-slash"></i> Fraud Detection</span>
+                </div>
+                <a href="#contact" class="btn btn--gold">Start My Application &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-label center">✦ Get in Touch</div>
+            <h2 class="section-title center">Contact &amp; Live Support</h2>
+            <div class="contact__grid">
+                <div class="contact__options">
+                    <div class="contact-option">
+                        <div class="contact-option__icon"><i class="fa-brands fa-whatsapp"></i></div>
+                        <div class="contact-option__body">
+                            <h4>WhatsApp</h4>
+                            <p>Chat with us instantly on WhatsApp — available 24/7.</p>
+                            <a href="https://wa.me/64XXXXXXXXX" class="btn btn--outline btn--sm" target="_blank">Open
+                                WhatsApp &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="contact-option">
+                        <div class="contact-option__icon"><i class="fa-solid fa-calendar-check"></i></div>
+                        <div class="contact-option__body">
+                            <h4>Book a Consultation</h4>
+                            <p>Schedule a 1:1 video or phone session with our adviser.</p>
+                            <a href="#" class="btn btn--outline btn--sm">Book Now &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="contact-option">
+                        <div class="contact-option__icon"><i class="fa-solid fa-robot"></i></div>
+                        <div class="contact-option__body">
+                            <h4>AI Chatbot</h4>
+                            <p>Instant answers to common questions — powered by AI, 24/7.</p>
+                            <a href="#" class="btn btn--outline btn--sm" onclick="toggleChat()">Open Chat &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="contact-option">
+                        <div class="contact-option__icon"><i class="fa-solid fa-phone-callback"></i></div>
+                        <div class="contact-option__body">
+                            <h4>Request a Call-Back</h4>
+                            <p>Leave your number and we'll call you at your preferred time.</p>
+                            <a href="#" class="btn btn--outline btn--sm">Request Call &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact__form" id="contactForm">
+                    <div class="form-group">
+                        <label>Full name</label>
+                        <input type="text" placeholder="Your full name" />
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" placeholder="your@email.com" />
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" placeholder="+1 234 567 890" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>What do you need help with?</label>
+                        <select>
+                            <option>Course selection</option>
+                            <option>Student visa</option>
+                            <option>Work visa</option>
+                            <option>Residency</option>
+                            <option>General enquiry</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea placeholder="Tell us about your situation…" rows="4"></textarea>
+                    </div>
+                    <button type="button" class="btn btn--gold btn--full" onclick="submitContact()">
+                        <i class="fa-solid fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__top">
+                <div class="footer__brand">
+                    <div class="footer__logo">✦ Golden Vista</div>
+                    <p>New Zealand's AI-powered education &amp; immigration consultancy. Licensed. Transparent.
+                        Outcome-focused.</p>
+                    <div class="footer__social">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer__col">
+                    <h5>Study in NZ</h5>
+                    <a href="#study">Overview</a>
+                    <a href="#institutions">Universities</a>
+                    <a href="#institutions">Polytechnics (Te Pūkenga)</a>
+                    <a href="#institutions">PTEs</a>
+                    <a href="#ai-matcher">Courses Explorer</a>
+                </div>
+                <div class="footer__col">
+                    <h5>Immigration</h5>
+                    <a href="#immigration">Student Visa</a>
+                    <a href="#immigration">Work Visa</a>
+                    <a href="#immigration">Residency</a>
+                    <a href="#services">Services</a>
+                    <a href="#apply">Apply Online</a>
+                </div>
+                <div class="footer__col">
+                    <h5>Resources</h5>
+                    <a href="#resources">Blogs &amp; News</a>
+                    <a href="#resources">Career Guides</a>
+                    <a href="#resources">Salary Insights</a>
+                    <a href="https://www.immigration.govt.nz" target="_blank">Immigration NZ ↗</a>
+                    <a href="https://www.nzqa.govt.nz" target="_blank">NZQA ↗</a>
+                </div>
+                <div class="footer__col">
+                    <h5>Company</h5>
+                    <a href="#about">About Us</a>
+                    <a href="#about">Founder</a>
+                    <a href="#testimonials">Testimonials</a>
+                    <a href="#contact">Contact</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2025 Golden Vista Education &amp; Immigration. All rights reserved. Licensed Immigration
+                    Adviser.</p>
+                <div class="footer__future">
+                    <span>Coming soon:</span>
+                    <a href="#">Immigration Law</a>
+                    <a href="#">Investment Migration</a>
+                    <a href="#">Business Setup NZ</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== STICKY CTA BAR ========== -->
+    <div class="sticky-cta" id="stickyCta">
+        <span>Ready to study in New Zealand?</span>
+        <a href="#contact" class="btn btn--gold btn--sm">Talk to Advisor &rarr;</a>
+    </div>
+
+    <!-- ========== AI CHATBOT BUBBLE ========== -->
+    <button class="chat-bubble" id="chatBubble" onclick="toggleChat()" aria-label="Open chat">
+        <i class="fa-solid fa-robot"></i>
+        <span class="chat-bubble__ping"></span>
+    </button>
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-window__header">
+            <div class="chat-window__title"><i class="fa-solid fa-robot"></i> Golden Vista AI</div>
+            <button onclick="toggleChat()" aria-label="Close chat"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="chat-window__body" id="chatBody">
+            <div class="chat-msg bot">Hi! I'm your Golden Vista AI assistant. How can I help you today?</div>
+            <div class="chat-quick">
+                <button onclick="quickChat('How do I apply for a student visa?')">Student visa help</button>
+                <button onclick="quickChat('Find me a course in IT')">Find IT courses</button>
+                <button onclick="quickChat('What are my PR options?')">PR pathways</button>
+            </div>
+        </div>
+        <div class="chat-window__footer">
+            <input type="text" id="chatInput" placeholder="Type your question…"
+                onkeydown="if(event.key==='Enter') sendChat()" />
+            <button onclick="sendChat()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
